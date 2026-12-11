@@ -6,18 +6,33 @@ import p5 from 'p5';
 
 const { continens } = useP5((p: p5) => {
 
-p.setup = () => {
-    p.createCanvas(640,480)
+    let positionX: number
+    let incrementum: number
 
-}
 
-p.draw = () => {
-    p.background(190)
-    p.fill(0)
-    p.noStroke()
-    p.circle(320,240,200)
+    p.setup = () => {
+        positionX = 400
+        incrementum = 6
+        p.createCanvas(800,600)
 
-}
+    }
+
+    p.draw = () => {
+        p.background(255)
+        p.fill(200, 0, 0)
+        p.noStroke()
+        p.circle(positionX, 300, 150)
+
+        positionX += incrementum
+
+        if (positionX > 925) positionX = -75
+
+    }
+
+    p.mousePressed = () => {
+
+        incrementum = incrementum === 0 ? 6 : 0
+    }
 
 })
     
@@ -25,7 +40,7 @@ onMounted(() => {
     console.log(continens.value?.clientWidth)
 
     if (continens.value) {
-        continens.value.style.border = '2px solid red'
+        continens.value.style.boxShadow = '2px 2px 10px rgba(0, 0, 0, 0.15)'
     }
 
 })
@@ -34,7 +49,11 @@ onMounted(() => {
 
 
 <template>
-    <div ref="continens"></div>
+
+    <div class="flex justify-center mt-6 ">
+         <div ref="continens" class="w-fit "></div>
+    </div>
+    
 </template>
 
 
